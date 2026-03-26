@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "DHT11.h"
+#include "utils.h"
 #include <stdio.h>
 #include <string.h>
 /* USER CODE END Includes */
@@ -61,10 +62,10 @@ static void MX_USART2_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void delay_us(uint16_t us){
-	__HAL_TIM_SET_COUNTER(&htim14, 0);
-	while(__HAL_TIM_GET_COUNTER(&htim14) < us);
-}
+//void delay_us(uint16_t us){
+//	__HAL_TIM_SET_COUNTER(&htim14, 0);
+//	while(__HAL_TIM_GET_COUNTER(&htim14) < us);
+//}
 
 void UART_Print(char *msg){
 	HAL_UART_Transmit(&huart2, (uint8_t *)msg, strlen(msg), HAL_MAX_DELAY);
@@ -103,7 +104,7 @@ int main(void)
   MX_TIM14_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  HAL_TIM_Base_Start(&htim14);
+  utils_init(&htim14);
   DHT11_Init();
 
   DHT11_Data_t dht_data;
@@ -112,7 +113,6 @@ int main(void)
 
   __HAL_TIM_SET_COUNTER(&htim14, 0);
   delay_us(100);
-  uint32_t t = __HAL_TIM_GET_COUNTER(&htim14);
   /* USER CODE END 2 */
 
   /* Infinite loop */

@@ -10,7 +10,6 @@
 
 #include "stm32g0xx_hal.h"
 
-void delay_us(uint16_t us);
 
 typedef enum{
 	DHT11_OK = 0,

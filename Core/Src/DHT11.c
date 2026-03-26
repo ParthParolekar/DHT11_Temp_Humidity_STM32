@@ -8,6 +8,7 @@
 #include "DHT11.h"
 #include <stdio.h>
 #include <string.h>
+#include "utils.h"
 
 extern TIM_HandleTypeDef htim14;
 
@@ -110,7 +111,7 @@ DHT11_Status_t DHT11_ReadBit(uint8_t *bit)
 {
     uint32_t timeout = 0;
     uint32_t pulse_width;
-    char uart_buf[64];
+//    char uart_buf[64];
 
     /* 1) Wait for LOW (bit start) */
 //    while (HAL_GPIO_ReadPin(DHT11_PORT, DHT11_PIN)) {
